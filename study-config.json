@@ -1,0 +1,42 @@
+{
+  "intellijProjectPath": "",
+  "githubRepoUrl": "",
+  "githubAutoPush": true,
+  "notionWorkspace": {
+    "id": "0224350e-d932-81f3-aa77-0003e9a98dfe",
+    "name": "국비"
+  },
+  "notionDefaultParent": {
+    "title": "국비 필기",
+    "pageId": "3ce4350e-d932-8055-b862-e6dc9eee5b2d",
+    "url": "https://app.notion.com/p/3ce4350ed9328055b862e6dc9eee5b2d"
+  },
+  "titleFormat": "YY.MM.DD 필기({주제})",
+  "subjectPages": {
+    "자바": "3ce4350e-d932-8023-8616-e480c7066040",
+    "데이터베이스": "3e94350e-d932-800d-b74a-eccfffb259e7",
+    "JDBC": "3f24350e-d932-80df-a605-cb2f84b876e6",
+    "git/github": "3fe4350e-d932-80ee-af5f-d5120f7340eb",
+    "1차 프로젝트": "3ff4350e-d932-8085-9a65-f63adaffb483",
+    "HTML": "4054350e-d932-8074-9324-fa3753f7fc5c",
+    "CSS": "4064350e-d932-80c4-b69e-ea91a7d69569",
+    "javascript": "4074350e-d932-80e9-a267-d761ec13b397",
+    "JQeury": "40c4350e-d932-8045-b727-cc41860499fe",
+    "JSP": "4104350e-d932-8021-a8cc-c21c1c16df75",
+    "JSTL": "4384350e-d932-8048-aa86-e368ab2ab5d6",
+    "servlet": "4384350e-d932-8007-9876-e27b3dc18b17",
+    "SpringBoot": "43d4350e-d932-8095-bed3-c7c5912b0bf9",
+    "자바 언어.": "f6a4350e-d932-82ed-a3aa-818953e8ad0d",
+    "2차 프로젝트": "42a4350e-d932-8065-8193-c02b1f4d2d08"
+  },
+  "excludeDirs": [
+    ".git",
+    ".idea",
+    ".gradle",
+    "build",
+    "out",
+    "target",
+    "node_modules",
+    ".agents"
+  ]
+}
