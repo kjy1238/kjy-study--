@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<p>레코드갯수: <span th:text="${lists.size()}"></span></p>
+
+
+<form th:action="@{/list}" method="get">
+    <select name="whatColumn">
+        <option value="all">전체검색</option>
+        <option value="win">우승 예상국가</option>
+        <option value="round16">16강 예상국가</option>
+    </select>
+    <input type="text" name="keyword">
+    <input type="submit" value="검색">
+</form>
+
+<table border="1">
+    <tr>
+        <th>번호</th>
+        <th>아이디</th>
+        <th>비번</th>
+        <th>우승 예상국가</th>
+        <th>16강 예상국가</th>
+    </tr>
+        <tr th:each="fDto : ${lists}">
+            <td th:text="${fDto.num}"></td>
+            <td>
+            <a th:href="@{/content_view(num=${fDto.num})}">[[${fDto.id}]]</a>
+            </td>
+            <td th:text="${fDto.pw}"></td>
+            <td th:text="${fDto.win}"></td>
+            <td th:text="${fDto.round16}"></td>
+        </tr>
+    <tr>
+        <td colspan="5" align="center">
+            <a href="javascript:history.go(-1)">돌아가기</a>
+            <a href="/write_form">삽입</a>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

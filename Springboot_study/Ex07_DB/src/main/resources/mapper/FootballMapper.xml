@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.FootballMapper">
+
+    <insert id="insertFootball">
+        insert into football(num,id,pw,win,round16)
+        values(fb_seq.nextval, #{id},#{pw},#{win},#{round16})
+    </insert>
+
+    <!--select * from football where win like '%한국%'-->
+    <select id="selectAll">
+        select * from football
+        <where>
+            <choose>
+                <when test="whatColumn=='all' and keyword != null and keyword != ''">
+                    win like '%' || #{keyword} || '%' or
+                    round16 like '%' || #{keyword} || '%'
+                </when>
+                <when test="whatColumn != null and whatColume != 'all' and keyword != null and keyword != ''">
+                    ${whatColumn} like '%' || #{keyword} || '%'
+                </when>
+            </choose>
+        </where>
+    </select>
+
+    <select id="selectNum">
+        select * from football
+        where num=#{num}
+    </select>
+
+    <update id="updateFootball">
+        update football set pw=#{pw},win=#{win},round16=#{round16}
+        where num=#{num}
+    </update>
+
+    <delete id="deleteFootball">
+        delete from football where num=#{num}
+    </delete>
+</mapper>

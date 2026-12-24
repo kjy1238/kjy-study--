@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.PersonMapper">
+
+    <insert id="insertPerson" parameterType="com.example.demo.dto.PersonDto">
+
+        insert into person(num,id,name,age)
+        values(person_seq.nextval,#{id},#{name},#{age})
+
+    </insert>
+
+    <select id="selectAll" resultType="com.example.demo.dto.PersonDto">
+        select num,id,name,age
+        from person order by num
+    </select>
+
+    <select id="findByNum" resultType="com.example.demo.dto.PersonDto">
+        select num,id,name,age
+        from person where num = #{num}
+    </select>
+
+    <update id="updatePerson" parameterType="com.example.demo.dto.PersonDto">
+        update person set name=#{name}, age=#{age}
+        where num=#{num}
+    </update>
+
+    <delete id="deletePerson">
+        delete from person
+        where num = #{num}
+    </delete>
+</mapper>
+
+<!--
+JDBC
+0.jar
+1.드라이버로드
+2.계정에 접속
+3.sql문 분석
+4.sql문 실행
+5.자원 반납
+-->
+

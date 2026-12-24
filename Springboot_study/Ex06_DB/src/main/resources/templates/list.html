@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    list.html<br>
+
+    <form th:action="" method="get">
+        <select name="whatColumn">
+            <option value="all">전체검색</option>
+            <option value="id">아이디</option>
+            <option value="name">이름</option>
+        </select>
+    </form>
+    <table border="1">
+        <tr>
+            <th>번호</th>
+            <th>아이디</th>
+            <th>이름</th>
+            <th>나이</th>
+        </tr>
+        <th:block th:each="pDto : ${plists}">
+            <tr>
+                <td th:text="${pDto.num}"></td>
+                <td th:text="${pDto.id}"></td>
+                <!--<td th:text="${pDto.name}"></td>-->
+                <td>
+                    <a th:href="@{/content_view(num=${pDto.num})}" th:text="${pDto.name}"></a>
+                </td>
+                <td th:text="${pDto.age}"></td>
+            </tr>
+        </th:block>
+        <tr>
+            <td colspan="4">
+                <a href="">삽입</a>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
