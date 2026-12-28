@@ -13,4 +13,6 @@ public interface FootballMapper {
     FootballDto selectNum(int num);
     void updateFootball(FootballDto fDto);
     void deleteFootball(int num);
+
+    int getCount(Map<String,Object> params);
 }

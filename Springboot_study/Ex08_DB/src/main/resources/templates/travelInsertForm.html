@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .err{
+            font-size : 9pt;
+            color : red;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+<form th:action="@{/insertProc}" method="post" th:object="${travelBean}">
+    <table border="1">
+        <tr>
+            <th>이름</th>
+            <td>
+                <input type="text" th:field="*{name}">
+                <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>나이</th>
+            <td>
+                <input type="text" th:field="*{age}">
+                <div th:if="${#fields.hasErrors('age')}" th:errors="*{age}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>관심지역</th>
+            <td>
+                <label th:each="ar : ${are}">
+                    <input type="checkbox" th:field="*{area}" th:value="${ar}">[[${ar}]]
+                </label>
+                    <div th:if="${#fields.hasErrors('area')}" th:errors="*{area}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>여행타입</th>
+            <td>
+                <label th:each="styl : ${sty}">
+                    <input type="radio" th:field="*{style}" th:value="${styl}">[[${styl}]]
+                </label>
+                    <div th:if="${#fields.hasErrors('style')}" th:errors="*{style}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>가격</th>
+            <td>
+                <select th:field="*{price}">
+                    <option value="">선택하세요</option>
+                    <option value="100~200">100~200</option>
+                    <option value="200~300">200~300</option>
+                    <option value="300~400">300~400</option>
+                </select>
+                <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="추가하기">
+                <a href="/travelList">목록보기</a>
+            </td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>

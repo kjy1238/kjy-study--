@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/modify}" method="post" th:object="${travelBean}">
+    <input type="hidden" th:field="*{num}">
+    <input type="hidden" th:field="*{age}">
+    <input type="hidden" th:field="*{name}">
+    <table border="1">
+        <tr>
+            <th>이름</th>
+            <td>[[${travelBean.name}]]</td>
+        </tr>
+        <tr>
+            <th>나이</th>
+            <td>[[${travelBean.age}]]</td>
+        </tr>
+        <tr>
+            <th>관심지역</th>
+            <td>
+                <label th:each="ar : ${are}">
+                    <input type="checkbox" name="area" th:value="${ar}" th:text="${ar}"
+                    th:checked="${travelBean.area != null and travelBean.area.contains(ar)}">
+                </label>
+                <div th:if="${#fields.hasErrors('area')}" th:errors="*{area}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>여행타입</th>
+            <td>
+                <label th:each="styl : ${sty}">
+                    <input type="radio" th:field="*{style}" th:value="${styl}">[[${styl}]]
+                </label>
+                <div th:if="${#fields.hasErrors('style')}" th:errors="*{style}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>가격</th>
+            <td>
+                <select th:field="*{price}">
+                    <option value="">선택하세요</option>
+                    <option value="100~200">100~200</option>
+                    <option value="200~300">200~300</option>
+                    <option value="300~400">300~400</option>
+                </select>
+                <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="수정하기">
+                <a href="/travelList">목록보기</a>
+            </td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>

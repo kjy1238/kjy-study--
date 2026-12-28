@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.TravelMapper">
+    <insert id="insertTravel">
+        insert into travel values(travel_seq.nextval,#{name},#{age},#{area},#{style},#{price})
+    </insert>
+    <select id="TravelAll">
+        select * from travel
+        <where>
+            <choose>
+                <when test="whatColumn=='all' and keyword != null and keyword != ''">
+                    area like '%' || #{keyword} || '%' or
+                    style like '%' || #{keyword} || '%'
+                </when>
+                <when test="whatColumn != null and whatColumn != 'all' and keyword != null and keyword != ''">
+                    ${whatColumn} like '%' || #{keyword} || '%'
+                </when>
+            </choose>
+        </where>
+        order by num
+        offset #{offset} rows fetch next #{limit} rows only
+    </select>
+    <delete id="deleteTravel">
+        delete from travel where num = #{num}
+    </delete>
+    <select id="selectNum">
+        select * from travel where num = #{num}
+    </select>
+    <update id="updateTravel">
+        update travel set area = #{area}, style=#{style},price=#{price}
+        where num = #{num}
+    </update>
+    <select id="getCount" resultType="int">
+        select count(*) from travel
+        <where>
+            <choose>
+                <when test="whatColumn=='all' and keyword != null and keyword != ''">
+                    area like '%' || #{keyword} || '%' or
+                    style like '%' || #{keyword} || '%'
+                </when>
+                <when test="whatColumn!=null and whatColum !='all' and keyword != null and keyword != ''">
+                    ${whatColumn} like '%' || #{keyword} || '%'
+                </when>
+            </choose>
+        </where>
+    </select>
+</mapper>

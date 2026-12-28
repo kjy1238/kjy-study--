@@ -1,16 +1,22 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper
-        PUBLIC "-mybatis.org//DTD Mapper 3.0//EN"
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--mapper파일-->
 <mapper namespace="com.example.demo.mapper.FootballMapper">
-
-    <insert id="insertFootball">
-        insert into football(num,id,pw,win,round16)
-        values(fb_seq.nextval, #{id},#{pw},#{win},#{round16})
+    <insert id="insertFootball" parameterType="com.example.demo.dto.FootballDto">
+        insert into football values(fb_seq.nextval,#{id},#{pw},#{win},#{round16})
     </insert>
+    <!--params.put("whatColumn",whatColumn); // whatColumn: null or win or round16
+    params.put("keyword",keyword); // keyword : null or 한국 or 스위스
 
-    <!--select * from football where win like '%한국%'-->
-    <select id="selectAll">
+    select * from football where win like '%한국%';
+    select * from football where round16 like '%스위스%';
+
+    select * from football where win like '%한국%' or round16 like '%한국%';
+    -->
+    <select id="selectAll" resultType="com.example.demo.dto.FootballDto">
         select * from football
         <where>
             <choose>
@@ -18,24 +24,38 @@
                     win like '%' || #{keyword} || '%' or
                     round16 like '%' || #{keyword} || '%'
                 </when>
-                <when test="whatColumn != null and whatColume != 'all' and keyword != null and keyword != ''">
+                <when test="whatColumn!=null and whatColumn !='all' and keyword != null and keyword != ''">
                     ${whatColumn} like '%' || #{keyword} || '%'
                 </when>
             </choose>
         </where>
+        order by num asc
+        offset #{offset} rows fetch next #{limit} rows only
     </select>
 
-    <select id="selectNum">
-        select * from football
-        where num=#{num}
+    <select id="selectOne">
+        select * from football where num = #{num}
     </select>
-
     <update id="updateFootball">
-        update football set pw=#{pw},win=#{win},round16=#{round16}
-        where num=#{num}
+        update football set pw=#{pw}, win=#{win}, round16=#{round16} where num=#{num}
     </update>
 
     <delete id="deleteFootball">
         delete from football where num=#{num}
     </delete>
+
+    <select id="getCount" resultType="int">
+        select count(*) from football
+        <where>
+            <choose>
+                <when test="whatColumn=='all' and keyword != null and keyword != ''">
+                    win like '%' || #{keyword} || '%' or
+                    round16 like '%' || #{keyword} || '%'
+                </when>
+                <when test="whatColumn!=null and whatColum !='all' and keyword != null and keyword != ''">
+                    ${whatColumn} like '%' || #{keyword} || '%'
+                </when>
+            </choose>
+        </where>
+    </select>
 </mapper>

@@ -1,0 +1,41 @@
+drop table travel;
+create table travel(
+	num number primary key,
+	name varchar2(10),
+	age number,
+	area varchar2(30),
+	style varchar2(15),
+	price varchar2(10)
+);
+
+drop sequence travel_seq;
+create sequence travel_seq
+minvalue 1
+start with 1
+nocache;
+
+
+insert into travel
+values(travel_seq.nextval, '수지',21, '동남아','패키지','200~300');
+
+commit;
+
+col num for 99
+col age for 999
+col name for a6
+col area for a25
+col style for a10
+col price for a10
+select * from travel;
+
+------------------------------------
+검색 : 직역, 여행타입
+한페이지에 3개씩 출력
+이전 1 2 3 다음
+다음 클릭 현재(2) 다음페이지(3)로 이동
+이전 클릭 현재(2) 바로 앞페이지(1)로 이동
+1페이지 보는 중이면 이전은 안보이게
+마지막 페이지 보는중이면 다음은 안보이게
+
+수정, 삭제 후 보던 페이지로 이동
+수정 화면에서 번호는 다시 입력받지 않는다.

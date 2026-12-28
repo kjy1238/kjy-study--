@@ -4,6 +4,7 @@ import com.example.demo.dto.FootballDto;
 import com.example.demo.mapper.FootballMapper;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.web.OffsetScrollPositionHandlerMethodArgumentResolver;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -46,17 +47,37 @@ public class FootballController {
 
     @GetMapping("/list")
     public String list(Model model,
+                       @RequestParam(value = "page",defaultValue = "1") int page,
                        @RequestParam(value = "whatColumn",required = false) String whatColumn,
                        @RequestParam(value = "keyword", required = false) String keyword){
+
+        int limit = 3; // page당 레코드 갯수
+        int offset = (page - 1) * limit ; //p4=>9개 건너뛴다.
+        System.out.println("page : " + page);
+        System.out.println("offset : " + offset);
         System.out.println("whatColumn: " + whatColumn);
         System.out.println("keyword: " + keyword);
 
         Map<String,Object> params = new HashMap<>();
         params.put("whatColumn",whatColumn); // whatColumn: null or win or round16
         params.put("keyword",keyword); // keyword: null or 한국 or 스위스
+        params.put("offset",offset);
+        params.put("limit",limit);
 
+        int totalCount = footballMapper.getCount(params);
+        System.out.println("totalCount : " + totalCount);
+
+        int totalPage = (int)Math.ceil((double)totalCount/3);
+        if(totalPage == 0){
+            totalCount = 1;
+        }
         List<FootballDto> lists =  footballMapper.selectAll(params);
         model.addAttribute("lists",lists);
+        model.addAttribute("page",page);
+        model.addAttribute("whatColumn",whatColumn);
+        model.addAttribute("keyword",keyword);
+        model.addAttribute("totalPage",totalPage);
+        model.addAttribute("totalCount",totalCount);
         return "list";
     }
 

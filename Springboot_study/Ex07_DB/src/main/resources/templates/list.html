@@ -5,7 +5,8 @@
     <title>Title</title>
 </head>
 <body>
-<p>레코드갯수: <span th:text="${lists.size()}"></span></p>
+list.html([[${page}]])<br>
+<p>레코드갯수: <span th:text="${lists.size()}"></span> / <span th:text="${totalCount}"></span></p>
 
 
 <form th:action="@{/list}" method="get">
@@ -18,7 +19,7 @@
     <input type="submit" value="검색">
 </form>
 
-<table border="1">
+<table border="1" width="500">
     <tr>
         <th>번호</th>
         <th>아이디</th>
@@ -42,5 +43,13 @@
         </td>
     </tr>
 </table>
+
+<div style="text-align: center;">
+    <span th:each="i : ${#numbers.sequence(1,totalPage)}">
+        <a th:if="${i != page}" th:href="@{/list(page=${i}, whatColumn=${param.whatColumn}, keyword=${param.keyword})}" th:text="${i}"></a>
+        <span th:if="${i == page}" th:text="${i}" style="font-weight: bold; color: red;"></span>
+    </span>
+</div>
 </body>
 </html>
+<!--페이지 설정 코드 알아두기-->
