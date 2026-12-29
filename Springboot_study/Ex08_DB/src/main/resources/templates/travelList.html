@@ -33,7 +33,7 @@
             <td th:text="${tBean.style}"></td>
             <td th:text="${tBean.price}"></td>
             <td><a th:href="@{/deleteTravel(num=${tBean.num},page=${page},whatColumn=${whatColumn},keyword=${keyword})}">삭제</a></td>
-            <td><a th:href="@{/content_view(num=${tBean.num})}">수정</a></td>
+            <td><a th:href="@{/content_view(num=${tBean.num},page=${page},whatColumn=${whatColumn},keyword=${keyword})}">수정</a></td>
         </tr>
         <tr>
             <td colspan="5" align="center">

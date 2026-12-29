@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.mapper.StudentAIMapper">
+    <insert id="insertStudent">
+        insert into studentAI
+        values(studentAI_seq.nextval,#{name},#{grade},#{subscription},#{time})
+    </insert>
+    <select id="selectAll">
+        select * from studentAI 
+        <where>
+            <choose>
+                <when test="whatColumn=='all' and keyword != null and  keyword != ''">
+                    grade like '%' || #{keyword} || '%' or
+                    subscription like '%' || #{keyword} || '%'
+                </when>
+                 <when test="whatColumn != null and whatColumn != 'all' and keyword != null and  keyword != ''">
+                     ${whatColumn} like '%' || #{keyword} || '%'
+                 </when>
+            </choose>
+        </where>
+        order by num
+        offset #{offset} rows fetch next #{limit} rows only
+    </select>
+    <delete id="deleteStudentAI">
+        delete from studentAI
+        where num = #{num}
+    </delete>
+    <select id="selectNum">
+        select * from studentAI
+        where num = #{num}
+    </select>
+    <update id="updateStudentAI">
+        update studentAI set grade = #{grade}, subscription = #{subscription},time=#{time}
+        where num = #{num}
+    </update>
+
+    <select id="getCount" resultType="int">
+        select count(*) from studentAI
+        <where>
+            <choose>
+                <when test="whatColumn=='all' and keyword != null and keyword != ''">
+                    grade like '%' || #{keyword} || '%' or
+                    subscription like '%' || #{keyword} || '%'
+                </when>
+                <when test="whatColumn!=null and whatColumn !='all' and keyword != null and keyword != ''">
+                    ${whatColumn} like '%' || #{keyword} || '%'
+                </when>
+            </choose>
+        </where>
+    </select>
+
+</mapper>

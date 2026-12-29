@@ -9,6 +9,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,13 +24,13 @@ public class TravelController {
     @GetMapping("/travelInsertForm")
     public String travelInsertForm(Model model){
         model.addAttribute("travelBean", new TravelBean());
-        model.addAttribute("are", new String[]{"유럽","동남아","일본","중국"});
+      //  model.addAttribute("are", new String[]{"유럽","동남아","일본","중국"});
         model.addAttribute("sty", new String[]{"패키지","크루즈","자유여행","골프여행"});
         return "travelInsertForm";
     }
     @PostMapping("/insertProc")
     public String insertProc(@Valid TravelBean Tb, BindingResult result, Model model){
-        model.addAttribute("are", new String[]{"유럽","동남아","일본","중국"});
+      //  model.addAttribute("are", new String[]{"유럽","동남아","일본","중국"});
         model.addAttribute("sty", new String[]{"패키지","크루즈","자유여행","골프여행"});
 
         if(result.hasErrors()){
@@ -109,22 +111,36 @@ public class TravelController {
                               Model model){
         TravelBean tb = travelMapper.selectNum(num);
         model.addAttribute("travelBean", tb);
-        model.addAttribute("are", new String[]{"유럽","동남아","일본","중국"});
+      //  model.addAttribute("are", new String[]{"유럽","동남아","일본","중국"});
         model.addAttribute("sty", new String[]{"패키지","크루즈","자유여행","골프여행"});
+
         return "content_view";
+
     }
 
     @PostMapping("/modify")
-    public String modify(@Valid @ModelAttribute TravelBean tb,BindingResult result, Model model){
-        model.addAttribute("are", new String[]{"유럽","동남아","일본","중국"});
+    public String modify(@Valid @ModelAttribute TravelBean tb,BindingResult result, Model model,
+                         @RequestParam(value = "page", required = false) int page,
+                         @RequestParam(value = "whatColumn",required = false) String whatColumn,
+                         @RequestParam(value = "keyword",required = false) String keyword){
+        //model.addAttribute("are", new String[]{"유럽","동남아","일본","중국"});
         model.addAttribute("sty", new String[]{"패키지","크루즈","자유여행","골프여행"});
+
+        String encodedKeyword = keyword != null ? URLEncoder.encode(keyword, StandardCharsets.UTF_8) : "";
 
         if(result.hasErrors()){
             return "content_view";
         }else{
             travelMapper.updateTravel(tb);
-            return "redirect:/travelList";
+            return "redirect:/travelList?page="+page
+                    + (whatColumn != null ? "&whatColumn=" + whatColumn : "")
+                    + (!encodedKeyword.isEmpty() ? "&keyword=" + encodedKeyword : "");
         }
     }
 
+
+    @ModelAttribute("are")
+    public List<String> area(){
+        return List.of("유럽","동남아","일본","중국");
+    }
 }

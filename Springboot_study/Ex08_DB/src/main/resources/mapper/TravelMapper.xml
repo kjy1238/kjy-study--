@@ -41,7 +41,7 @@
                     area like '%' || #{keyword} || '%' or
                     style like '%' || #{keyword} || '%'
                 </when>
-                <when test="whatColumn!=null and whatColum !='all' and keyword != null and keyword != ''">
+                <when test="whatColumn!=null and whatColumn !='all' and keyword != null and keyword != ''">
                     ${whatColumn} like '%' || #{keyword} || '%'
                 </when>
             </choose>

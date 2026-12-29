@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .err{
+            font-weight: bold;
+            color: red;
+            font-size: 9pt;
+        }
+    </style>
+</head>
+<body>
+  <form th:action="@{/updateProc}" method="post" th:object="${studentAIDTO}">
+      <input type="hidden" th:field="*{num}">
+      <input type="hidden" th:field="*{name}">
+      <input type="hidden" name="page" th:value="${param.page}">
+      <input type="hidden" name="whatColumn" th:value="${param.whatColumn}">
+      <input type="hidden" name="keyword" th:value="${param.keyword}">
+    <table border="1" width="500" align="center">
+      <caption><b>학생별 AI구독 현황 정보입력</b></caption>
+      <tr>
+        <th>이름</th>
+        <td>[[${studentAIDTO.name}]]</td>
+      </tr>
+      <tr>
+          <th>학년</th>
+          <td>
+              <label th:each="gd :${grade}">
+                <input type="radio" th:field="*{grade}" th:value="${gd}">
+                <span th:text="${gd}"></span>
+              </label>
+              <div th:if="${#fields.hasErrors('grade')}" th:errors="*{grade}" class="err"></div>
+          </td>
+      </tr>
+      <tr>
+          <th>AI구독</th>
+          <td>
+              <label th:each="sub :${subscription}">
+                <input type="checkbox" name="subscription" th:value="${sub}" th:text="${sub}"
+                       th:checked="${studentAIDTO.subscription != null and studentAIDTO.subscription.contains(sub)}">
+              </label>
+              <div th:if="${#fields.hasErrors('subscription')}" th:errors="*{subscription}" class="err"></div>
+          </td>
+      </tr>
+      <tr>
+          <th>사용시간</th>
+          <td>
+              <select th:field="*{time}">
+                  <option value="">선택</option>
+                  <option th:each="ti : ${time}" th:value="${ti}" th:text="${ti}"></option>
+              </select>
+              <div th:if="${#fields.hasErrors('time')}" th:errors="*{time}" class="err"></div>
+          </td>
+      </tr>
+      <tr>
+          <td colspan="2" align="center">
+              <input type="submit" value="수정">
+              <a th:href="@{/list}">목록보기</a>
+          </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>

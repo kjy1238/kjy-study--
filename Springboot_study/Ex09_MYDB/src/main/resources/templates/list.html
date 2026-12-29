@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+[[${whatColumn}]] [[${param.keyword}]]
+<form th:action="@{/list}" method="get">
+    <div align="center">
+        <select name="whatColumn">
+            <option value="all">전체검색</option>
+            <option value="grade">학년</option>
+            <option value="subscription">AI구독</option>
+        </select>
+        <input type="text" name="keyword">
+        <input type="submit" value="검색">
+    </div>
+</form>
+    <table border="1" width="500" align="center">
+        <caption><b>학생별 AI구독 현황</b></caption>
+        <tr>
+            <th>이름</th>
+            <th>학년</th>
+            <th>AI구독</th>
+            <th>사용시간</th>
+            <th>수정</th>
+            <th>삭제</th>
+        </tr>
+        <tr th:each="sDto :${lists}">
+            <td th:text="${sDto.name}"></td>
+            <td th:text="${sDto.grade}"></td>
+            <td th:text="${sDto.subscription}"></td>
+            <td th:text="${sDto.time}"></td>
+            <td><a th:href="@{/updateForm(num=${sDto.num}, page=${page}, whatColumn=${whatColumn}, keyword=${keyword})}">수정</a></td>
+            <td><a th:href="@{/deleteStudentAI(num=${sDto.num}, page=${page}, whatColumn=${whatColumn}, keyword=${keyword})}">삭제</a></td>
+        </tr>
+        <tr>
+            <td colspan="6" align="center">
+                <a href="javascript:history.back()">[돌아가기]</a>
+                <a href="/insertForm">[추가]</a>
+            </td>
+        </tr>
+    </table>
+<div style="text-align: center;">
+    <a th:if="${page > 1}"
+       th:href="@{/list(page=${page -1}, whatColumn=${whatColumn}, keyword=${keyword})}">이전</a>
+    <span th:each="i : ${#numbers.sequence(1,totalPage)}">
+            <a th:if="${i != page}" th:href="@{/list(page=${i}, whatColumn=${param.whatColumn}, keyword=${param.keyword})}" th:text="${i}"></a>
+            <span th:if="${i == page}" th:text="${i}" style="font-weight: bold; color: red;"></span>
+        </span>
+    <a th:if="${page < totalPage}"
+       th:href="@{/list(page=${page +1}, whatColumn=${whatColumn}, keyword=${keyword})}">다음</a>
+</div>
+</body>
+</html>

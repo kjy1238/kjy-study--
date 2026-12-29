@@ -1,0 +1,19 @@
+drop table studentAI;
+create table studentAI(
+    num number primary key,
+    name varchar2(10),
+    grade varchar2(15),
+    subscription varchar2(50),
+    time varchar2(10)
+);
+
+drop sequence studentAI_seq;
+create sequence studentAI_seq
+minvalue 1
+start with 1
+nocache;
+
+insert into studentAI
+values(studentAI_seq.nextval,'지피티','3학년','제미나이','3시간');
+
+select * from studentAI;
