@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script th:inline="javascript">//javascript안에 Thymeleaf가 있을 때 사용
+
+        let idChecked = false;
+        let idAvailable = false;
+
+        window.addEventListener("DOMContentLoaded",function (){
+            idChecked = /*[[${idChecked}]] */ false;
+            idAvailable = /*[[${idAvailable}]] */ false;
+        })//addEventListener
+        //중복체크 버튼 클릭
+        function checkId() {
+            //alert(1);
+            const idValue = document.getElementById("id").value
+            //alert('idValue:' + idValue);
+            if (idValue == '') {
+                alert('아이디를 입력하세요.');
+                return;
+            }
+
+            fetch("/checkId?id=" + idValue) //ajax랑 같은 기능
+                .then(response => response.text())
+                .then(result => {
+                    alert('result : ' + result);
+
+                    const msgSpan = document.getElementById("idCheckResult");
+                    if (result == "duplicate") {
+                        msgSpan.textContent = "이미 사용중인 아이디입니다.";
+                        msgSpan.style.color = "red";
+                        idChecked = true;
+                        idAvailable = false;
+                    } else {
+                        msgSpan.textContent = "사용 가능한 아이디입니다.";
+                        msgSpan.style.color = "green";
+                        idChecked = true;
+                        idAvailable = true;
+                    }
+                })
+                .catch(error => {
+                    console.error("에러발생 : ", error);
+                });
+        }//checkId
+
+        function resetIdCheck(){
+            //alert(2);
+            idChecked = false;
+            idAvailable = false;
+
+            const msgSpan = document.getElementById("idCheckResult");
+            msgSpan.textContent = "아이디 중복체크 하세요.";
+            msgSpan.style.color = "gray";
+        }//resetIdCheck
+
+        //submit 클릭시 호출
+        function validateForm(){
+            if(!idChecked){
+                alert("아이디 중복체크 먼저하세요.")
+                return false;
+            }
+            if(!idAvailable){
+                alert("이미 사용중인 아이디입니다.")
+                return false;
+            }
+        }
+    </script>
+    <style>
+        .err{
+            font-size: 9pt;
+            font-weight: bold;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<form th:action="@{/registerProc}" method="post" th:object="${memberDto}" onsubmit="return validateForm()">
+    <h3>회원 가입 화면</h3>
+    <table border="1" width="500" align="center">
+        <tr>
+            <th>아이디</th>
+            <td>
+                <input type="text" th:field="*{id}" oninput="resetIdCheck()"><!--뭔가 입력이 됐을 때 oninput 사용-->
+                <input type="button" value="중복체크" onclick="checkId()">
+                <span id="idCheckResult" style="margin-left: 10px; font-weight: bold;"
+                      th:text="${idChecked == true ?  (idAvailable == true ? '사용 가능한 아이디입니다.' : '이미 사용 중인 아이디입니다.') : ''}"
+                      th:style="${idAvailable == true ? 'color:green' : 'color:red'}">
+                    ></span>
+                <div th:if="${#fields.hasErrors('id')}" th:errors="*{id}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>이름</th>
+            <td>
+                <input type="text" th:field="*{name}">
+                <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>비번</th>
+            <td>
+                <input type="text" th:field="*{password}">
+                <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>성별</th>
+            <td>
+                <label th:each="gen :${gender}">
+                    <input type="radio" th:field="*{gender}" th:value="${gen}">
+                    <span th:text="${gen}"></span>
+                </label>
+                <div th:if="${#fields.hasErrors('gender')}" th:errors="*{gender}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>취미</th>
+            <td>
+                <label th:each="hb :${hobby}">
+                    <input type="checkbox" name="hobby" th:value="${hb}" th:text="${hb}"
+                    th:checked="${memberDto.hobby != null and memberDto.hobby.contains(hb)}">
+                </label>
+                <div th:if="${#fields.hasErrors('hobby')}" th:errors="*{hobby}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>주소</th>
+            <td>
+                <input type="text" th:field="*{address}">
+                <div th:if="${#fields.hasErrors('address')}" th:errors="*{address}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <th>적립포인트</th>
+            <td>
+                <input type="text" th:field="*{mpoint}">
+                <div th:if="${#fields.hasErrors('mpoint')}" th:errors="*{mpoint}" class="err"></div>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="submit" value="추가하기">
+                <a href="memberList">[목록보기]</a>
+            </td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>

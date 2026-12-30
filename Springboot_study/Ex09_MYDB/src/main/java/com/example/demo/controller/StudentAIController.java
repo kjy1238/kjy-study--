@@ -135,7 +135,7 @@ public class StudentAIController {
         return "updateForm";
     }
     @PostMapping("/updateProc")
-    public String  updateProc(@Valid @ModelAttribute StudentAIDTO sd, BindingResult result,Model model,
+    public String  updateProc(@Valid StudentAIDTO sd, BindingResult result,Model model,
                               @RequestParam(value = "whatColumn",required = false) String whatColumn,
                               @RequestParam(value = "keyword",required = false) String keyword,
                               @RequestParam(value = "page", required = false) int page){
