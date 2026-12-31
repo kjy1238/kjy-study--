@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1 align="center">상품 상세 화면</h1>
+<table border="1"width="500" align="center" th:object="${productDto}">
+    <tr>
+        <td rowspan="6">
+            <img th:src="@{'/uploadImage/' + ${productDto.image}}" width="200" height="200"/>
+        </td>
+    </tr>
+    <tr>
+        <th>상품명</th>
+        <td>[[${productDto.name}]]</td>
+    </tr>
+    <tr>
+        <th>가격</th>
+        <td>[[${productDto.price}]]</td>
+    </tr>
+    <tr>
+        <th>재고 수량</th>
+        <td>[[${productDto.stock}]]</td>
+    </tr>
+    <tr>
+        <th>설명</th>
+        <td>[[${productDto.contents}]]</td>
+    </tr>
+    <tr>
+        <th>주문수량</th>
+        <td>
+            <input type="text">
+            <input type="button" value="주문">
+        </td>
+    </tr>
+    <tr>
+        <td colspan="3"><a th:href="@{/productList(page=${page}, whatColumn=${whatColumn}, keyword=${keyword})}">상품 리스트</a></td>
+    </tr>
+</table>
+</body>
+</html>

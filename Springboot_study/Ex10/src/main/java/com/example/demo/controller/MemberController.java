@@ -72,6 +72,10 @@ public class MemberController {
 
         int totalPage = (int)Math.ceil((double)totalCount/3);
 
+        if(totalPage == 0){
+            totalPage = 1;
+        }
+
         List<MemberDto> lists = membersMapper.selectAll(params);
         model.addAttribute("lists",lists);
         model.addAttribute("whatColumn",whatColumn);
@@ -80,10 +84,6 @@ public class MemberController {
         model.addAttribute("totalCount",totalCount);
         model.addAttribute("page",page);
 
-
-        if(totalPage == 0){
-            totalPage = 1;
-        }
 
         if(page > totalPage){
             page = totalPage;

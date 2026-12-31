@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1 align="center">상품 수정 화면</h1>
+<form th:action="@{/update.pd}" method="post" th:object="${productDto}" enctype="multipart/form-data">
+    <input type="hidden" name="page" th:value="${param.page}">
+    <input type="hidden" name="whatColumn" th:value="${param.whatColumn}">
+    <input type="hidden" name="keyword" th:value="${param.keyword}">
+    <input type="hidden" name="num" th:value="${productDto.num}">
+
+    <table border="1"width="500" align="center" >
+    <tr>
+        <th>*상품명</th>
+        <td><input type="text" th:field="*{name}"></td>
+    </tr>
+    <tr>
+        <th>제조회사</th>
+        <td><input type="text" th:field="*{company}"></td>
+    </tr>
+    <tr>
+        <th>*가격</th>
+        <td><input type="text" th:field="*{price}"></td>
+    </tr>
+    <tr>
+        <th>재고 수량</th>
+        <td><input type="text" th:field="*{stock}"></td>
+    </tr>
+    <tr>
+        <th>적립 포인트</th>
+        <td><input type="text" th:field="*{point}"></td>
+    </tr>
+    <tr>
+        <th>*설명</th>
+        <td><input type="text" th:field="*{contents}"></td>
+    </tr>
+    <tr>
+        <th>*상품 이미지</th>
+        <td>
+            <img th:src="@{'/uploadImage/' + ${productDto.image}}" width="200" height="200"/>
+            <input type="file" th:field="*{file}">
+            <input type="hidden" name="upload" th:value="${productDto.image}">
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2" align="center">
+            <input type="submit" value="수정하기">
+        </td>
+    </tr>
+</table>
+</form>
+</body>
+</html>

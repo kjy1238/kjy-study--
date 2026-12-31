@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .err{
+            font-size: 9pt;
+            font-weight: bold;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<form th:action="@{/insert.pd}" method="post" th:object="${productDto}" enctype="multipart/form-data">
+<h1 align="center">상품 추가 화면</h1>
+<table border="1" width="500" align="center">
+    <tr>
+        <th>상품명</th>
+        <td>
+            <input type="text" th:field="*{name}">
+            <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="err"></div>
+        </td>
+    </tr>
+    <tr>
+        <th>제조회사</th>
+        <td>
+            <input type="text" th:field="*{company}">
+        </td>
+    </tr>
+    <tr>
+        <th>가격</th>
+        <td>
+            <input type="text" th:field="*{price}">
+            <div th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="err"></div>
+        </td>
+    </tr>
+    <tr>
+        <th>재고수량</th>
+        <td>
+            <input type="text" th:field="*{stock}">
+        </td>
+    </tr>
+    <tr>
+        <th>적립포인트</th>
+        <td>
+            <input type="text" th:field="*{point}">
+        </td>
+    </tr>
+    <tr>
+        <th>설명</th>
+        <td>
+            <input type="text" th:field="*{contents}">
+            <div th:if="${#fields.hasErrors('contents')}" th:errors="*{contents}" class="err"></div>
+        </td>
+    </tr>
+    <tr>
+        <th>상품이미지</th>
+        <td>
+            <input type="file" th:field="*{file}">
+            <div th:if="${#fields.hasErrors('file')}" th:errors="*{file}" class="err"></div>
+        </td>
+    </tr>
+    <tr>
+        <th>입고일자</th>
+        <td>
+            <input type="date" th:field="*{inputdate}">
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <input type="submit" value="추가하기">
+            <a th:href="@{/productList}">목록보기</a>
+        </td>
+    </tr>
+</table>
+</form>
+</body>
+</html>

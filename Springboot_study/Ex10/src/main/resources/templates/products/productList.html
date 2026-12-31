@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script>
+        function insert(){
+            location.href = "/insertProduct";
+        }
+    </script>
+</head>
+<body>
+<h1 align="center">상품 리스트 화면</h1>
+<form th:action="@{/productList}" method="get">
+    <div align="center">
+        <select name="whatColumn">
+            <option value="all">전체검색</option>
+            <option value="name">상품명</option>
+            <option value="contents">설명</option>
+        </select>
+        <input type="text" name="keyword">
+        <input type="submit" value="검색">
+    </div>
+</form>
+
+<table border="1" width="500" align="center">
+    <tr>
+        <td colspan="6" align="right">
+            <input type="button" value="추가하기" onclick="insert()">
+        </td>
+    </tr>
+    <tr>
+        <th>상품번호</th>
+        <th>상품명</th>
+        <th>설명</th>
+        <th>가격</th>
+        <th>삭제</th>
+        <th>수정</th>
+    </tr>
+    <tr th:each="pDto :${lists}">
+        <td th:text="${pDto.num}"></td>
+        <td>
+            <a th:href="@{/detail(num=${pDto.num},page=${page}, whatColumn=${whatColumn}, keyword=${keyword})}">[[${pDto.name}]]</a>
+        </td>
+        <td th:text="${pDto.contents}"></td>
+        <td th:text="${pDto.price}"></td>
+        <td><a th:href="@{/delete.pd(num=${pDto.num},page=${page}, whatColumn=${whatColumn}, keyword=${keyword})}">삭제</a></td>
+        <td><a th:href="@{/updateProduct(num=${pDto.num},page=${page}, whatColumn=${whatColumn}, keyword=${keyword})}">수정</a></td>
+    </tr>
+</table>
+<div style="text-align: center;">
+    <a th:if="${page > 1}"
+       th:href="@{/productList(page=${page -1}, whatColumn=${whatColumn}, keyword=${keyword})}">이전</a>
+    <span th:each="i : ${#numbers.sequence(1,totalPage)}">
+            <a th:if="${i != page}" th:href="@{/productList(page=${i}, whatColumn=${param.whatColumn}, keyword=${param.keyword})}" th:text="${i}"></a>
+            <span th:if="${i == page}" th:text="${i}" style="font-weight: bold; color: red;"></span>
+        </span>
+    <a th:if="${page < totalPage}"
+       th:href="@{/productList(page=${page +1}, whatColumn=${whatColumn}, keyword=${keyword})}">다음</a>
+</div>
+</body>
+</html>

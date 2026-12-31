@@ -4,5 +4,51 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
 <mapper namespace="com.example.demo.mapper.ProductsMapper">
-
+    <insert id="insertProduct">
+        insert into products(num, name, company,stock, price,image,contents, category,point, inputdate)
+        values(seqprod.nextval, #{name},#{company},#{stock},#{price},#{image},#{contents},#{category, jdbcType=VARCHAR},#{point},NVL(#{inputdate}, SYSDATE))
+    </insert>
+   <!-- NVL(값,대체값) : Null Value Logic-->
+    <select id="selectAll">
+        select * from products
+                 <where>
+                     <choose>
+                         <when test="whatColumn == 'all' and keyword != null and keyword != ''">
+                                name like '%' || #{keyword} || '%' or
+                                contents like '%' || #{keyword} || '%'
+                         </when>
+                         <when test="whatColumn != null and whatColumn != 'all' and keyword != null and keyword != ''" >
+                                ${whatColumn} like '%' || #{keyword} || '%'
+                         </when>
+                     </choose>
+                 </where>
+        order by num
+        offset #{offset} rows  fetch next #{limit} rows only
+    </select>
+    <select id="getCount">
+        select count(*) from products
+            <where>
+                <choose>
+                    <when test="whatColumn == 'all' and keyword != null and keyword != ''">
+                        name like '%' || #{keyword} || '%' or
+                        contents like '%' || #{keyword} || '%'
+                    </when>
+                    <when test="whatColumn != null and whatColumn != 'all' and keyword != null and keyword != ''" >
+                        ${whatColumn} like '%' || #{keyword} || '%'
+                    </when>
+                </choose>
+            </where>
+    </select>
+    <select id="selectNum">
+        select * from products
+        where num = #{num}
+    </select>
+    <update id="updateProduct">
+        update products set name=#{name},company=#{company},price=#{price},stock=#{stock},point=#{point},contents=#{contents},image=#{image}
+        where num = #{num}
+    </update>
+    <delete id="deleteProduct">
+        delete from products
+        where num = ${num}
+    </delete>
 </mapper>
